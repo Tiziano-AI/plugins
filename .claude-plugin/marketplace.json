@@ -11,7 +11,7 @@
         "source": "git-subdir",
         "url": "https://github.com/Tiziano-AI/charter-skills.git",
         "path": "plugins/charter-skills",
-        "sha": "0b096343cf7184f77bdc1cc6892acbae44b7d4c7"
+        "sha": "50a27bc4a2497f0306f2cadab9ef034d47ea4b48"
       },
       "description": "Specialist methods for product, design, engineering, research and creative work. An opinionated, Mac-first skill library."
     },
