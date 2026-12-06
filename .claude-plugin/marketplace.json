@@ -76,7 +76,7 @@
       "source": {
         "source": "github",
         "repo": "Tiziano-AI/t3-workers",
-        "sha": "17d8d2be939258318bad65f099682fa854f6dd8d"
+        "sha": "4b1676225e823c45b65eacf64fda40784b57e602"
       },
       "description": "Delegate tasks to visible T3 workers from Codex or Claude Code. Alpha."
     },
@@ -86,7 +86,7 @@
         "source": "git-subdir",
         "url": "https://github.com/Tiziano-AI/t3-workers.git",
         "path": "plugins/t3-workflow-relay",
-        "sha": "17d8d2be939258318bad65f099682fa854f6dd8d"
+        "sha": "4b1676225e823c45b65eacf64fda40784b57e602"
       },
       "description": "Run any agent of a Claude Code workflow on another T3 account or provider, in its own T3 thread. Alpha."
     }
