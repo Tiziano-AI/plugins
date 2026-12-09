@@ -44,7 +44,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/Tiziano-AI/deck-studio.git",
-        "sha": "10fb1abe7a600fd56bc3c6185a7df76e7df3d1d0"
+        "sha": "dd07fbb84c5e1e0af14b1ab4fde2bd2009ad9850"
       },
       "policy": {
         "installation": "AVAILABLE",
