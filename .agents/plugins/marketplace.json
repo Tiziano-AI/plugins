@@ -122,7 +122,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/Tiziano-AI/t3-workers.git",
-        "sha": "a74580f2c5e95df4f40fbb5465e0d26a9df8fc25"
+        "sha": "6818be7c835981710c5144eca7ec9ade7196e5a0"
       },
       "policy": {
         "installation": "AVAILABLE",
