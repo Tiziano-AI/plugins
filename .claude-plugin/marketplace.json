@@ -21,7 +21,7 @@
       "source": {
         "source": "github",
         "repo": "Tiziano-AI/deck-studio",
-        "sha": "dd07fbb84c5e1e0af14b1ab4fde2bd2009ad9850"
+        "sha": "e234f7d432cbf68101255ce8cede2defca6b5790"
       },
       "description": "Shape a story and deliver HTML, PDF and native editable PowerPoint with narrative guidance and 56 visual systems.",
       "author": {
