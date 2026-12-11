@@ -47,7 +47,7 @@
       "source": {
         "source": "github",
         "repo": "Tiziano-AI/voices",
-        "sha": "d7f259886b22d3f977abf7de1728220deeba0c97"
+        "sha": "f11b38bcd8a783587e95f38797f6c1a5bc9ca533"
       },
       "description": "Create reusable voices, audition speech and export the performance you selected on your Apple Silicon Mac. Requires your own local Voices CLI and models."
     },
