@@ -63,7 +63,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/Tiziano-AI/voices.git",
-        "sha": "f11b38bcd8a783587e95f38797f6c1a5bc9ca533"
+        "sha": "e2a8521c3b7f3274e47d048376a4092e0f6b49b9"
       },
       "policy": {
         "installation": "AVAILABLE",

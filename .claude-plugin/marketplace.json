@@ -47,9 +47,9 @@
       "source": {
         "source": "github",
         "repo": "Tiziano-AI/voices",
-        "sha": "f11b38bcd8a783587e95f38797f6c1a5bc9ca533"
+        "sha": "e2a8521c3b7f3274e47d048376a4092e0f6b49b9"
       },
-      "description": "Create reusable voices, audition speech and export the performance you selected on your Apple Silicon Mac. Requires your own local Voices CLI and models."
+      "description": "Create reusable voices, audition speech and keep exact performances on your Apple Silicon Mac or DGX Spark with your own local Voices CLI and models."
     },
     {
       "name": "grokpair",
