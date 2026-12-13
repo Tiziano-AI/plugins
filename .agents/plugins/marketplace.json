@@ -44,7 +44,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/Tiziano-AI/deck-studio.git",
-        "sha": "e234f7d432cbf68101255ce8cede2defca6b5790"
+        "sha": "59cb68ab1f0b8496e4f5b42e48d3baac2a510df9"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -63,7 +63,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/Tiziano-AI/voices.git",
-        "sha": "e2a8521c3b7f3274e47d048376a4092e0f6b49b9"
+        "sha": "097d6bdd773053751f37c01fb86e9775be6e6daa"
       },
       "policy": {
         "installation": "AVAILABLE",
