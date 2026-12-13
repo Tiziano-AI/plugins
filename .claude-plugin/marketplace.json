@@ -47,7 +47,7 @@
       "source": {
         "source": "github",
         "repo": "Tiziano-AI/voices",
-        "sha": "097d6bdd773053751f37c01fb86e9775be6e6daa"
+        "sha": "b3f64e22086aa17a1a99f690cfa524786b38dcc4"
       },
       "description": "Create reusable voices, audition speech and keep exact performances on your Apple Silicon Mac or DGX Spark with your own local Voices CLI and models."
     },
