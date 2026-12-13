@@ -11,7 +11,7 @@ Specialist skills and tools for **Codex and Claude Code**. Add the
 | --- | --- | --- |
 | [Charter Skills](https://github.com/Tiziano-AI/charter-skills) | Apply specialist methods to product decisions, design, engineering, research and creative work. | Mac-first skill library; tools depend on the task. |
 | [Deck Studio](https://github.com/Tiziano-AI/deck-studio) | Shape a story and deliver HTML, PDF and native editable PowerPoint. | Local Node.js, npm, Python and package-local setup; LibreOffice and Poppler for PowerPoint render inspection. |
-| [Voices](https://github.com/Tiziano-AI/voices) | Create reusable voices, audition speech and export the performance you selected. | Apple Silicon Mac, separate Voices CLI and local models. |
+| [Voices](https://github.com/Tiziano-AI/voices) | Create reusable voices, audition speech and export the performance you selected. | Apple Silicon Mac or DGX Spark with the [Voices CLI and models](https://github.com/Tiziano-AI/voices/blob/main/PLUGIN.md) installed separately on that machine. |
 | [Grokpair](https://github.com/Tiziano-AI/grokpair) | Delegate a bounded task to Grok Build while you keep working, then review its replies and files. | Grok Build CLI and your own authentication. |
 | [Cloudflare Publish](https://github.com/Tiziano-AI/cloudflare-publish) | Give local HTTP(S) or pinned SSH services stable, protected hostnames. | macOS or Linux, separate uv-installed CLI, cloudflared, and your own Cloudflare account and DNS zone. |
 | [T3 Workers](https://github.com/Tiziano-AI/t3-workers) · alpha | Delegate tasks to visible workers in your T3 environment. | Running T3, configured providers and a native MCP connection. |
@@ -22,21 +22,26 @@ CLI or model, start work, publish anything, or grant provider access.
 
 ## Install
 
-The example below installs Charter Skills. To choose another plugin, replace
+Run the commands in the installation you intend to change. Add the marketplace
+only once. If it is already registered, skip the first command; if its pins
+need refreshing, read [Update](#update) first.
+
+The examples install Charter Skills. To choose another plugin, replace
 `charter-skills` with `deck-studio`, `voices`,
 `grokpair`, `cloudflare-publish` or `t3-workers`.
 
 ### Codex
 
+The desktop app's bundled CLI can differ from `codex` on your PATH.
+
 ```sh
 codex plugin marketplace add Tiziano-AI/plugins
-codex plugin add charter-skills@tiziano-ai
+codex plugin add charter-skills@tiziano-ai --json
 ```
 
-Use the CLI for your intended Codex installation; the desktop app's bundled
-runtime can differ from `codex` on your PATH. In supported desktop clients,
-you can also choose the plugin from the Plugins Directory after adding the
-marketplace. Start a fresh local chat and check that its skills are available.
+Note the returned `installedPath` for package-specific setup. In supported
+desktop clients, you can also choose the plugin from the Plugins Directory
+after adding the marketplace. Check discovery in a fresh local chat.
 
 ### Claude Code
 
@@ -58,50 +63,61 @@ Work Discovery and describe what you want to achieve:
 For a clear task, ask for the work directly. The library supplies specialist
 methods when they fit; it does not replace your standing instructions.
 
+<a id="update-or-remove"></a>
+
 ## Update
 
-Refresh the marketplace, then update the plugin you selected. Substitute its
-catalog name below if you installed something other than Charter Skills.
+Use the same host and configuration as for installation. Substitute the
+plugin's catalog name for `charter-skills` in plugin-specific commands.
 
-Codex:
+**Codex upgrades the marketplace, not just one plugin.** A changed catalog
+can [reinstall every configured plugin](https://github.com/openai/codex/blob/a7bb0088b71ee078364f8c5a94bfb3596878019d/codex-rs/core-plugins/src/manager.rs#L3454-L3465)
+from `tiziano-ai`, even at the same version. Disabling a plugin does not
+protect its cached files. For example, updating Charter Skills can remove
+Deck Studio's local dependencies and Chrome. Check the affected installations
+first with `codex plugin list --marketplace tiziano-ai --json`. If any must
+stay untouched, **do not run the upgrade**.
 
 ```sh
 codex plugin marketplace upgrade tiziano-ai
-codex plugin add charter-skills@tiziano-ai
+codex plugin list --marketplace tiziano-ai --json
 ```
 
-`marketplace upgrade` can also reinstall every enabled plugin from this
-marketplace, not just refresh its catalog. Run it only when all those plugins
-may move to the published pins.
+Check the result for errors and review each affected plugin's version and
+enablement. If the intended plugin still needs installation, run only the
+[`plugin add` command](#codex) against the refreshed catalog.
 
-Claude Code:
+**Claude Code:** refresh the catalog and update the named plugin in its
+installation scope (here, user):
 
 ```sh
 claude plugin marketplace update tiziano-ai
 claude plugin update charter-skills@tiziano-ai --scope user
 ```
 
-Reload the supported host or start a new session, then check the selected
-version.
+Reload plugins where supported or start a new session. Check what the host
+selected, including any [Deck Studio runtime](https://github.com/Tiziano-AI/deck-studio/blob/main/docs/DISTRIBUTION.md#prepare-the-selected-package)
+that needs preparing again. A plugin update does not upgrade a separate CLI.
 
 ## Remove
 
-Remove the selected plugin, not the shared marketplace:
+Remove the selected plugin, not the shared marketplace. Substitute its name
+for `charter-skills`:
 
 ```sh
 codex plugin remove charter-skills@tiziano-ai
 ```
 
-Or, in Claude Code:
+Or, in Claude Code, preserve the plugin's data directory with `--keep-data`.
+Uninstalling from the last scope can still
+[remove saved options and secrets](https://code.claude.com/docs/en/plugins/cli-reference#plugin-uninstall).
 
 ```sh
-claude plugin uninstall charter-skills@tiziano-ai --scope user
+claude plugin uninstall charter-skills@tiziano-ai --scope user --keep-data
 ```
 
-Removing a marketplace is a separate action and can affect its installed
-plugins. Removing a plugin does not stop existing work, delete user data or
-revoke connections managed outside it. Follow that product's removal guide
-for those effects.
+Removing the marketplace can uninstall its other plugins. Follow each
+product's removal guide for running work, external data and connections.
 
 ## Maintaining this catalog
 

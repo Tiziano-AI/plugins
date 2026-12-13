@@ -26,12 +26,25 @@ grant access or launch agents as a catalog test.
 
 ## Publication
 
-Preserve concurrent changes and stage exact owned files. The public repository
-is `Tiziano-AI/plugins`. Public pushes and additional plugin listings require
-the user's authority for that change; an earlier release is not standing
-authority for the next one. No other remote or collaborator is authorized.
+Preserve concurrent changes and stage only owned files. Public pushes to
+`Tiziano-AI/plugins` and new listings require the user's approval for those
+changes. No other remote or collaborator is authorized.
 
 ## Release convention
+
+**One approval can cover the whole specified release.** Each public push, tag,
+catalog pin, artifact upload and installation must be authorized for its
+destination. Do not ask again for actions already covered. Before delivery,
+fix defects within scope and requalify the corrected candidate. A different
+commit, version or digest alone is not a new decision unless the user limited
+approval to that exact artifact. Respect all other limits, including account,
+host and audience. Review the full outgoing history; exclude unrelated commits.
+
+Never repeat a completed action. If the tag is public but a catalog push
+failed, verify both destinations and finish only the authorized work still
+missing. Resolve an uncertain outcome at its destination before any retry.
+Neither a completed publication nor a failed installation authorizes another
+publication, a new destination or the next release.
 
 For every listed product, a release is one immutable annotated Git tag named
 `v<version>` at its qualified release commit. The version in every shipped
@@ -41,27 +54,26 @@ object, a branch or a moving tag. Products that ship several plugins together
 use one version and one release tag for that commit; host support stays explicit.
 GitHub Release pages are optional, not another release authority.
 
-Prepare and qualify the product at an exact commit through its own release
-gate. Publish that commit and tag with the required authority, then publish
-the catalog pin only after qualifying compatibility with its supported consumers
-and completing any required runtime prerequisites through their owners. Native
-clients can refresh as soon as a pin is public; a coordinated installation hold
-does not prevent that selection. Finally reconcile each intended installation
-through its owner's native route and check its selected version and source
-commit against the pin.
-A separate CLI or application follows its product's install route too; installing
-the plugin does not update it. Release readiness, catalog availability, installed
-files and loading in an already-open session are separate claims.
+1. Qualify the exact product commit through its release gate. Publish that
+   commit and tag, then verify the remote commit and peeled tag.
+2. Before publishing a catalog pin, qualify compatibility with supported
+   consumers and complete required runtime prerequisites through their owners.
+   Native clients can refresh as soon as the pin is public, even if a managed
+   rollout is on hold. Read back the published pin.
+3. Use each installation owner's route ([native plugin updates](README.md#update)).
+   Check its selected version and source commit against the pin. A separate
+   CLI or application has its own install route; installing the plugin does
+   not update it. Check the actual consumer: installed files do not establish
+   what an open session loaded.
 
 Once published, a version and its tag are spent. Never move or replace the tag,
 or publish different product bytes under that version. A release with changed
 shipped payload needs a new version, including changed plugin instructions.
 Commits after the pinned release are **unreleased development**, even if a
-development manifest still carries the last version. Documentation-only or
-guide-only commits do not force a new release or a catalog change. Do not
-promote HEAD merely because its version string matches the pin; qualify and
-version the next release deliberately. Development work must not replace an
-accepted installed release under its old version.
+development manifest still carries the last version. Editing documentation
+does not force a release or a catalog change. Do not promote HEAD merely
+because its version matches the pin. Never replace an accepted installation
+with development work under the old version.
 
 When backfilling a missing tag, resolve the version from the existing catalog's
 exact commit, verify that commit's identity and that the tag is absent locally
@@ -72,9 +84,7 @@ Keep older valid tags unchanged.
 The agent home's existing surface doctor owns local release-chain checks:
 catalog agreement, pinned manifests, release tags and declared installed
 provenance. Its offline result is a snapshot, not proof of remote publication
-or session loading. At publication, read the remote commit and peeled tag back
-explicitly. A deliberately absent plugin is not an installation gap, and a
-new release never grants access to another host or account.
+or session loading. A deliberately absent plugin is not an installation gap.
 
 Use English for source, documentation and commit messages. Keep private account
 identities, local workstation paths, credentials and runtime captures out of
