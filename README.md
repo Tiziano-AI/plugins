@@ -72,11 +72,15 @@ plugin's catalog name for `charter-skills` in plugin-specific commands.
 
 **Codex upgrades the marketplace, not just one plugin.** A changed catalog
 can [reinstall every configured plugin](https://github.com/openai/codex/blob/a7bb0088b71ee078364f8c5a94bfb3596878019d/codex-rs/core-plugins/src/manager.rs#L3454-L3465)
-from `tiziano-ai`, even at the same version. Disabling a plugin does not
-protect its cached files. For example, updating Charter Skills can remove
-Deck Studio's local dependencies and Chrome. Check the affected installations
-first with `codex plugin list --marketplace tiziano-ai --json`. If any must
-stay untouched, **do not run the upgrade**.
+from `tiziano-ai`, even at the same version. Codex can also do this
+[at startup](https://github.com/openai/codex/blob/rust-v0.177.4/codex-rs/core-plugins/src/manager.rs#L3211-L3251).
+For example, a new T3 Workers pin can mean you need to prepare Deck Studio's
+local dependencies and Chrome again. Neither disabling a plugin nor skipping
+the command protects its cached files. Keep work outside the plugin cache.
+
+Check `codex plugin list --marketplace tiziano-ai --json` first. If you
+already have the intended release, skip the upgrade. Run it only if you
+can allow every configured plugin in this marketplace to be reinstalled.
 
 ```sh
 codex plugin marketplace upgrade tiziano-ai

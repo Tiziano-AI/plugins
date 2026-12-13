@@ -76,7 +76,7 @@
       "source": {
         "source": "github",
         "repo": "Tiziano-AI/t3-workers",
-        "sha": "6818be7c835981710c5144eca7ec9ade7196e5a0"
+        "sha": "5d458a34ed288ad9f15c2ec5a67529dc4b490970"
       },
       "description": "Delegate tasks to visible T3 workers from Codex or Claude Code. Alpha."
     }
