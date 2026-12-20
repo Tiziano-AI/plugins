@@ -16,7 +16,7 @@
         "source": "git-subdir",
         "url": "https://github.com/Tiziano-AI/charter-skills.git",
         "path": "./plugins/charter-skills",
-        "sha": "6ff805b5a7abd83f31ea893226758bf4cb9010e9"
+        "sha": "431fbecfcef9a488ec5977abefa428d5f2efacb7"
       },
       "policy": {
         "installation": "AVAILABLE",
