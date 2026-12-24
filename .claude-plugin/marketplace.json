@@ -52,16 +52,6 @@
       "description": "Create reusable voices, audition speech and keep exact performances on your Apple Silicon Mac or DGX Spark with your own local Voices CLI and models."
     },
     {
-      "name": "grokpair",
-      "source": {
-        "source": "git-subdir",
-        "url": "https://github.com/Tiziano-AI/grokpair.git",
-        "path": "plugin",
-        "sha": "2e60b90ce240e5d1e06c4a78f5598e8767e1843b"
-      },
-      "description": "Delegate bounded work to a detached Grok Build collaborator while your agent keeps working, then review its replies and files."
-    },
-    {
       "name": "cloudflare-publish",
       "source": {
         "source": "git-subdir",

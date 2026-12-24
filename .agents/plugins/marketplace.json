@@ -72,26 +72,6 @@
       "category": "Productivity"
     },
     {
-      "name": "grokpair",
-      "interface": {
-        "displayName": "Grokpair",
-        "shortDescription": "Work beside a Grok Build collaborator",
-        "developerName": "Tiziano AI",
-        "websiteUrl": "https://github.com/Tiziano-AI/grokpair"
-      },
-      "source": {
-        "source": "git-subdir",
-        "url": "https://github.com/Tiziano-AI/grokpair.git",
-        "path": "./plugin",
-        "sha": "2e60b90ce240e5d1e06c4a78f5598e8767e1843b"
-      },
-      "policy": {
-        "installation": "AVAILABLE",
-        "authentication": "ON_USE"
-      },
-      "category": "Productivity"
-    },
-    {
       "name": "cloudflare-publish",
       "interface": {
         "displayName": "Cloudflare Publish",

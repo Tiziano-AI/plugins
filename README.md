@@ -12,7 +12,6 @@ Specialist skills and tools for **Codex and Claude Code**. Add the
 | [Charter Skills](https://github.com/Tiziano-AI/charter-skills) | Apply specialist methods to product decisions, design, engineering, research and creative work. | Mac-first skill library; tools depend on the task. |
 | [Deck Studio](https://github.com/Tiziano-AI/deck-studio) | Shape a story and deliver HTML, PDF and native editable PowerPoint. | Local Node.js, npm, Python and package-local setup; LibreOffice and Poppler for PowerPoint render inspection. |
 | [Voices](https://github.com/Tiziano-AI/voices) | Create reusable voices, audition speech and export the performance you selected. | Apple Silicon Mac or DGX Spark with the [Voices CLI and models](https://github.com/Tiziano-AI/voices/blob/main/PLUGIN.md) installed separately on that machine. |
-| [Grokpair](https://github.com/Tiziano-AI/grokpair) | Delegate a bounded task to Grok Build while you keep working, then review its replies and files. | Grok Build CLI and your own authentication. |
 | [Cloudflare Publish](https://github.com/Tiziano-AI/cloudflare-publish) | Give local HTTP(S) or pinned SSH services stable, protected hostnames. | macOS or Linux, separate uv-installed CLI, cloudflared, and your own Cloudflare account and DNS zone. |
 | [T3 Workers](https://github.com/Tiziano-AI/t3-workers) · alpha | Delegate tasks to visible workers in your T3 environment. | Running T3, configured providers and a native MCP connection. |
 
@@ -27,8 +26,8 @@ only once. If it is already registered, skip the first command; if its pins
 need refreshing, read [Update](#update) first.
 
 The examples install Charter Skills. To choose another plugin, replace
-`charter-skills` with `deck-studio`, `voices`,
-`grokpair`, `cloudflare-publish` or `t3-workers`.
+`charter-skills` with `deck-studio`, `voices`, `cloudflare-publish` or
+`t3-workers`.
 
 ### Codex
 
@@ -123,6 +122,13 @@ claude plugin uninstall charter-skills@tiziano-ai --scope user --keep-data
 Removing the marketplace can uninstall its other plugins. Follow each
 product's removal guide for running work, external data and connections.
 
+**Grokpair is no longer listed here.** In Claude Code, an installed
+`grokpair@tiziano-ai` stops loading once the catalog refreshes. Remove it with
+the command for your host, using `grokpair` as the plugin name. Its
+[source stays public](https://github.com/Tiziano-AI/grokpair). To keep using
+it, add `Tiziano-AI/grokpair` at tag `v2.3.4` as its own marketplace, then
+install `grokpair@grokpair`.
+
 ## Maintaining this catalog
 
 This repository contains two native manifests, not copies of the plugins:
@@ -134,8 +140,8 @@ Each plugin owns its source, version and release lifecycle. Where both
 catalogs list a plugin, they select the same source commit and plugin directory.
 The shared [release convention](AGENTS.md#release-convention) ties each
 version to an immutable `v<version>` tag, its commit pin and installed payload.
-Charter Skills, Grokpair and Cloudflare Publish use native
-`git-subdir` sources; the other plugins live at their repository roots. Projects
+Charter Skills and Cloudflare Publish use native `git-subdir` sources;
+the other plugins live at their repository roots. Projects
 outside this list are not distributed through this marketplace.
 
 Validate catalog changes offline:
